@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骨相美 vs 皮相美 自測小考題</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f9f6f0;
+            color: #4a4a4a;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .quiz-container {
+            background: #ffffff;
+            max-width: 600px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #8c7662;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .intro {
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .question {
+            display: none;
+        }
+        .question.active {
+            display: block;
+        }
+        .q-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .option {
+            background: #fdfcf7;
+            border: 1px solid #e6dfd5;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: #f4eee3;
+            border-color: #cbbfa8;
+        }
+        .progress {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+        .result {
+            display: none;
+            text-align: center;
+        }
+        .result h2 {
+            color: #8c7662;
+            margin-bottom: 15px;
+        }
+        .result-desc {
+            background: #fdfcf7;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e6dfd5;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .btn-restart {
+            background: #8c7662;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-restart:hover {
+            background: #735f4d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>🧱 骨相美 vs 🌸 皮相美 自測</h1>
+    <div class="intro">探尋你獨一無二的面部美學密碼</div>
+
+    <!-- 問題 1 -->
+    <div class="question active" id="q1">
+        <div class="progress">問題 1 / 6</div>
+        <div class="q-title">Q1. 洗完臉完全素顏照鏡子時，你覺得自己最吸引人的是？</div>
+        <div class="option" onclick="nextQuestion('A')">A. 眉骨、鼻樑或下顎線的線條，看起來很有立體感。</div>
+        <div class="option" onclick="nextQuestion('B')">B. 皮膚的亮白度、緊緻感，或是紅潤的氣色。</div>
+    </div>
+
+    <!-- 問題 2 -->
+    <div class="question" id="q2">
+        <div class="progress">問題 2 / 6</div>
+        <div class="q-title">Q2. 面對鏡頭「正臉拍照」與「側臉拍照」時，你通常更滿意哪一個？</div>
+        <div class="option" onclick="nextQuestion('A')">A. 側臉，特別喜歡自己側面的鼻樑高度或下顎折角。</div>
+        <div class="option" onclick="nextQuestion('B')">B. 正臉，只要表情對了、皮膚狀態好，照片就很漂亮。</div>
+    </div>
+
+    <!-- 問題 3 -->
+    <div class="question" id="q3">
+        <div class="progress">問題 3 / 6</div>
+        <div class="q-title">Q3. 當你熬夜、睡眠不足隔天起床時，你的臉部通常會出現什麼變化？</div>
+        <div class="option" onclick="nextQuestion('A')">A. 臉變瘦了，輪廓甚至顯得更深邃、更有稜角。</div>
+        <div class="option" onclick="nextQuestion('B')">B. 臉色暗沉、浮腫，或是出現黑眼圈，看起來特別憔悴。</div>
+    </div>
+
+    <!-- 問題 4 -->
+    <div class="question" id="q4">
+        <div class="progress">問題 4 / 6</div>
+        <div class="q-title">Q4. 如果你打算化妝，哪一個步驟對你來說是「最能改頭換面」的？</div>
+        <div class="option" onclick="nextQuestion('A')">A. 修容、打亮或畫鼻影（改變結構和立體度）。</div>
+        <div class="option" onclick="nextQuestion('B')">B. 腮紅、口紅或眼影（增加色彩和氛圍感）。</div>
+    </div>
+
+    <!-- 問題 5 -->
+    <div class="question" id="q5">
+        <div class="progress">問題 5 / 6</div>
+        <div class="q-title">Q5. 隨著年齡增長，你最擔心（或已經發現）自己臉部出現什麼狀況？</div>
+        <div class="option" onclick="nextQuestion('A')">A. 膠原蛋白流失導致臉頰凹陷、顯得有點嚴肅或生硬。</div>
+        <div class="option" onclick="nextQuestion('B')">B. 皮膚鬆弛、出現細紋，或是面部肌肉開始有下垂感。</div>
+    </div>
+
+    <!-- 問題 6 -->
+    <div class="question" id="q6">
+        <div class="progress">問題 6 / 6</div>
+        <div class="q-title">Q6. 別人讚美你的外貌時，你最常聽到哪一種形容詞？</div>
+        <div class="option" onclick="nextQuestion('A')">A. 「長相很高級」、「側臉很好看」、「輪廓很深邃」。</div>
+        <div class="option" onclick="nextQuestion('B')">B. 「氣色很好」、「長得很清秀/甜美」、「很有氛圍感」。</div>
+    </div>
+
+    <!-- 結果顯示 -->
+    <div class="result" id="resultCard">
+        <h2>🎉 你的測驗結果 🎉</h2>
+        <div id="resultContent" class="result-desc"></div>
+        <button class="btn-restart" onclick="restartQuiz()">重新測驗</button>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    let scoreA = 0;
+    let scoreB = 0;
+
+    function nextQuestion(answer) {
+        if (answer === 'A') scoreA++;
+        if (answer === 'B') scoreB++;
+
+        document.getElementById(`q${currentStep}`).classList.remove('active');
+        currentStep++;
+
+        if (currentStep <= 6) {
+            document.getElementById(`q${currentStep}`).classList.add('active');
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('resultCard').style.display = 'block';
+        const resultContent = document.getElementById('resultContent');
+
+        if (scoreA > scoreB) {
+            resultContent.innerHTML = `
+                <strong>【上鏡高級感：骨相美】</strong><br><br>
+                ✨ <strong>特點：</strong> 你的優勢在於骨骼結構。你的眉骨、鼻樑或下顎線等面部支撐力非常好。<br>
+                ✨ <strong>優勢：</strong> 這種長相非常「扛老」，隨著年紀增長、膠原蛋白稍微褪去後，清晰的輪廓反而會讓你更顯高級、有氣場。<br>
+                ✨ <strong>妝容建議：</strong> 非常適合強調結構的歐美妝、大氣的復古妝，或者利用修容讓立體的骨骼更顯眼。
+            `;
+        } else if (scoreB > scoreA) {
+            resultContent.innerHTML = `
+                <strong>【第一眼驚艷：皮相美】</strong><br><br>
+                ✨ <strong>特點：</strong> 你的優勢在於軟組織與氛圍感。你的五官線條流暢，皮膚狀態、毛髮感或氣色往往是吸引人的關鍵。<br>
+                ✨ <strong>優勢：</strong> 你容易給人膠原蛋白滿滿的「少女感」或「親切感」，面部線條柔和，讓人覺得特別舒服、好接近。<br>
+                ✨ <strong>妝容建議：</strong> 非常適合淡妝、偽素顏妝、果汁妝，或強調色彩流暢度的日韓系妝容。
+            `;
+        } else {
+            resultContent.innerHTML = `
+                <strong>【天選之子：骨皮均衡美】</strong><br><br>
+                ✨ <strong>特點：</strong> 你屬於非常幸運的類型！既有足夠的骨骼支撐度，又有流暢的皮相包裹。<br>
+                ✨ <strong>優勢：</strong> 面部線條既立體又柔和，幾乎不挑風格。<br>
+                ✨ <strong>妝容建議：</strong> 可塑性極高，不管是濃郁的高級冷艷風，還是清純的鄰家女孩風，你都能輕鬆駕馭。
+            `;
+        }
+    }
+
+    function restartQuiz() {
+        scoreA = 0;
+        scoreB = 0;
+        currentStep = 1;
+        document.getElementById('resultCard').style.display = 'none';
+        document.getElementById('q1').classList.add('active');
+    }
+</script>
+
+</body>
+</html>
